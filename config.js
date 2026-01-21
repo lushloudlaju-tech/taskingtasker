@@ -13,9 +13,9 @@ const courseConfig = {
     certificateThreshold: 85,
     
     // ===== EMAILJS CONFIGURATION =====
-    emailServiceID: 'YOUR_SERVICE_ID',
-    emailTemplateID: 'YOUR_TEMPLATE_ID', 
-    emailPublicKey: 'YOUR_PUBLIC_KEY',
+     emailServiceID: 'service_t75szd5',
+    emailTemplateID: 'template_6ynl94c', 
+    emailPublicKey: 'i77lLgLzVEL8xaq1I',
     
     // ===== COURSE SETTINGS =====
     courseTitle: 'Professional Data Annotation Certification',
@@ -773,4 +773,5 @@ SKILL DEPTH: From fundamentals to senior/lead level
 // Export the configuration
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = courseConfig;
+
 }
