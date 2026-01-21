@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskingTasker: Annotation Quality Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS with a public key (to be configured by user)
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY_HERE");
+        })();
+    </script>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Access Screen -->
+        <div id="access-screen" class="screen active">
+            <div class="access-card">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>TaskingTasker Annotation Training</h1>
+                </div>
+                <div class="access-form">
+                    <h2>Enter Access Code</h2>
+                    <p class="subtitle">Please enter your access code and email to begin the training</p>
+                    
+                    <div class="form-group">
+                        <label for="access-code">Access Code</label>
+                        <input type="text" id="access-code" placeholder="Enter access code" autocomplete="off">
+                        <div class="input-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-email">Email Address</label>
+                        <input type="email" id="user-email" placeholder="your.email@example.com" autocomplete="email">
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="access-actions">
+                        <button id="submit-access" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Start Training
+                        </button>
+                        <button id="load-progress" class="btn btn-secondary">
+                            <i class="fas fa-history"></i> Resume Progress
+                        </button>
+                    </div>
+                    
+                    <div class="access-info">
+                        <p><i class="fas fa-info-circle"></i> Multiple attempts are allowed with the same email</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen">
+            <div class="welcome-container">
+                <div class="welcome-header">
+                    <h1>Data Annotation Quality Training</h1>
+                    <p class="welcome-subtitle">Professional training course for annotation specialists</p>
+                </div>
+                
+                <div class="course-overview">
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Course Overview</h3>
+                        <p>This comprehensive training covers essential skills for data annotation quality work across multiple domains including earth science datasets.</p>
+                    </div>
+                    
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-number">01</div>
+                            <h4>Instruction Interpretation</h4>
+                            <p>Learn to parse complex annotation guidelines and identify edge cases</p>
+                        </div>
+                        <div class="module-card">
+                            <div class="module-number">02</div>
+                            <h4>Content Classification</h4>
+                            <p>Practice categorizing text, image, and earth science data types</p>
+                        </div>
+                        <div class="module-card">
+                            <div class="module-number">03</div>
+                            <h4>Consistent Judgment</h4>
+                            <p>Develop inter-rater reliability and handle edge cases</p>
+                        </div>
+                        <div class="module-card">
+                            <div class="module-number">04</div>
+                            <h4>Best Practices</h4>
+                            <p>Avoid common pitfalls and learn quality control techniques</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="user-info-display">
+                    <div class="info-item">
+                        <span class="info-label">Email:</span>
+                        <span id="display-email" class="info-value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Attempt:</span>
+                        <span id="display-attempt" class="info-value">First Attempt</span>
+                    </div>
+                </div>
+                
+                <div class="welcome-actions">
+                    <button id="start-course" class="btn btn-primary btn-large">
+                        <i class="fas fa-play-circle"></i> Begin Course
+                    </button>
+                    <button id="view-instructions" class="btn btn-secondary">
+                        <i class="fas fa-book"></i> View Instructions
+                    </button>
+                </div>
+                
+                <div class="progress-summary">
+                    <p><i class="fas fa-clock"></i> Estimated completion time: 45-60 minutes</p>
+                    <p><i class="fas fa-certificate"></i> Certificate available upon passing score (80%+)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Training Screen -->
+        <div id="training-screen" class="screen">
+            <div class="training-header">
+                <div class="header-left">
+                    <button id="back-to-welcome" class="btn btn-icon">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="course-title">
+                        <h2>Data Annotation Training</h2>
+                        <div class="module-indicator">
+                            <span id="current-module-title">Module 1: Instruction Interpretation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-center">
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Overall Progress</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer-display">00:00</span>
+                    </div>
+                    <button id="save-progress" class="btn btn-icon" title="Save Progress">
+                        <i class="fas fa-save"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="training-content">
+                <div class="module-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Modules</h3>
+                        <div class="module-progress">
+                            <span id="module-completion">0/4 Modules</span>
+                        </div>
+                    </div>
+                    
+                    <div class="module-list" id="module-list">
+                        <!-- Modules will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="sidebar-footer">
+                        <button id="hint-button" class="btn btn-small">
+                            <i class="fas fa-lightbulb"></i> Get Hint
+                        </button>
+                        <button id="report-issue" class="btn btn-small">
+                            <i class="fas fa-flag"></i> Report Issue
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-meta">
+                            <span class="question-number">Question <span id="current-question-num">1</span> of <span id="total-questions">10</span></span>
+                            <span class="question-type" id="question-type">Multiple Choice</span>
+                        </div>
+                        <div class="question-points">
+                            <i class="fas fa-star"></i>
+                            <span>Points: <span id="question-points">1</span></span>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-body">
+                            <h3 id="question-text">Loading question...</h3>
+                            <div class="question-scenario" id="question-scenario"></div>
+                            <div class="options-container" id="options-container">
+                                <!-- Options will be populated by JavaScript -->
+                            </div>
+                            
+                            <div class="interactive-example" id="interactive-example">
+                                <!-- Interactive examples will be added here -->
+                            </div>
+                            
+                            <div class="answer-feedback" id="answer-feedback">
+                                <!-- Feedback will be shown here -->
+                            </div>
+                        </div>
+
+                        <div class="question-footer">
+                            <div class="navigation-controls">
+                                <button id="prev-question" class="btn btn-secondary">
+                                    <i class="fas fa-chevron-left"></i> Previous
+                                </button>
+                                <button id="skip-question" class="btn btn-outline">
+                                    Skip for Now
+                                </button>
+                                <button id="next-question" class="btn btn-primary">
+                                    Next <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <button id="submit-answer" class="btn btn-success" style="display: none;">
+                                    Submit Answer
+                                </button>
+                            </div>
+                            
+                            <div class="question-progress">
+                                <div class="mini-progress">
+                                    <div class="mini-progress-fill" id="mini-progress-fill"></div>
+                                </div>
+                                <span>Module Progress: <span id="module-progress-percent">0%</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="explanation-card" id="explanation-card">
+                        <!-- Explanation will be shown here after answering -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Complete Screen -->
+        <div id="module-complete-screen" class="screen">
+            <div class="module-complete-card">
+                <div class="completion-icon">
+                    <div class="icon-circle success">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                
+                <h2>Module Complete!</h2>
+                <p class="module-complete-subtitle" id="module-complete-title">You have completed Module 1</p>
+                
+                <div class="module-score-card">
+                    <h3>Your Module Score</h3>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <circle class="score-circle-bg" cx="60" cy="60" r="54" stroke-width="12"></circle>
+                                <circle class="score-circle-fill" cx="60" cy="60" r="54" stroke-width="12" 
+                                        stroke-dasharray="339.292" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="score-text">
+                                <span id="module-score-percent">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="score-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Questions Answered</span>
+                            <span class="detail-value" id="module-questions-answered">0/0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Correct Answers</span>
+                            <span class="detail-value" id="module-correct-answers">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Time Spent</span>
+                            <span class="detail-value" id="module-time-spent">0:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-feedback" id="module-feedback">
+                    <!-- Feedback based on performance -->
+                </div>
+                
+                <div class="module-actions">
+                    <button id="review-module" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Review Incorrect Answers
+                    </button>
+                    <button id="continue-course" class="btn btn-primary">
+                        Continue to Next Module <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <div class="results-header">
+                    <h1>Training Complete!</h1>
+                    <p class="results-subtitle">Your comprehensive results and certificate</p>
+                </div>
+                
+                <div class="results-summary">
+                    <div class="overall-score-card">
+                        <div class="score-header">
+                            <h3>Overall Score</h3>
+                            <span class="pass-fail-badge" id="pass-fail-badge">Loading...</span>
+                        </div>
+                        <div class="overall-score-display">
+                            <div class="overall-score-circle">
+                                <svg width="160" height="160" viewBox="0 0 160 160">
+                                    <circle class="overall-circle-bg" cx="80" cy="80" r="72" stroke-width="16"></circle>
+                                    <circle class="overall-circle-fill" cx="80" cy="80" r="72" stroke-width="16"></circle>
+                                </svg>
+                                <div class="overall-score-text">
+                                    <span id="overall-score-percent">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="overall-details">
+                            <div class="overall-detail">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <span class="detail-title">Time Taken</span>
+                                    <span class="detail-value" id="total-time-taken">00:00</span>
+                                </div>
+                            </div>
+                            <div class="overall-detail">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <span class="detail-title">Completion Date</span>
+                                    <span class="detail-value" id="completion-date">-</span>
+                                </div>
+                            </div>
+                            <div class="overall-detail">
+                                <i class="fas fa-redo"></i>
+                                <div>
+                                    <span class="detail-title">Attempt Number</span>
+                                    <span class="detail-value" id="attempt-number">1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-breakdown">
+                        <h3>Score Breakdown by Module</h3>
+                        <div class="breakdown-chart" id="breakdown-chart">
+                            <!-- Module breakdown bars will be added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detailed-results">
+                    <div class="strengths-card">
+                        <h3><i class="fas fa-check-circle"></i> Strengths</h3>
+                        <ul id="strengths-list">
+                            <!-- Strengths will be added here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="improvements-card">
+                        <h3><i class="fas fa-exclamation-circle"></i> Areas for Improvement</h3>
+                        <ul id="improvements-list">
+                            <!-- Improvement areas will be added here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="questions-review">
+                        <h3>Questions Review</h3>
+                        <div class="questions-list" id="questions-review-list">
+                            <!-- Incorrect questions will be listed here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button id="print-certificate" class="btn btn-primary">
+                        <i class="fas fa-print"></i> Print Certificate
+                    </button>
+                    <button id="retake-course" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Retake Course
+                    </button>
+                    <button id="email-results" class="btn btn-success">
+                        <i class="fas fa-paper-plane"></i> Email Results to Admin
+                    </button>
+                </div>
+                
+                <div class="email-status" id="email-status">
+                    <!-- Email sending status will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificate Modal -->
+        <div id="certificate-modal" class="modal">
+            <div class="modal-content certificate-content">
+                <button class="modal-close" id="close-certificate">&times;</button>
+                <div class="certificate" id="printable-certificate">
+                    <div class="certificate-header">
+                        <div class="certificate-logo">
+                            <i class="fas fa-award"></i>
+                            <h2>Certificate of Completion</h2>
+                        </div>
+                        <div class="certificate-seal">
+                            <div class="seal-circle">
+                                <span>QUALITY</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-body">
+                        <p class="certificate-text">This certifies that</p>
+                        <h3 class="certificate-name" id="certificate-name">Participant Name</h3>
+                        <p class="certificate-text">has successfully completed the</p>
+                        <h4 class="certificate-course">Data Annotation Quality Training Course</h4>
+                        
+                        <div class="certificate-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Overall Score:</span>
+                                <span class="detail-value" id="certificate-score">0%</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Date of Completion:</span>
+                                <span class="detail-value" id="certificate-date">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Certificate ID:</span>
+                                <span class="detail-value" id="certificate-id">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-footer">
+                        <div class="signature">
+                            <div class="signature-line"></div>
+                            <p class="signature-name">Training Administrator</p>
+                            <p class="signature-title">Data Annotation Quality Team</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="print-certificate-btn" class="btn btn-primary">
+                        <i class="fas fa-print"></i> Print Certificate
+                    </button>
+                    <button id="download-certificate" class="btn btn-secondary">
+                        <i class="fas fa-download"></i> Download as PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Modal -->
+        <div id="instructions-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-instructions">&times;</button>
+                <h2>Course Instructions</h2>
+                
+                <div class="instructions-content">
+                    <div class="instruction-section">
+                        <h3><i class="fas fa-list-ol"></i> Course Structure</h3>
+                        <p>The training consists of 4 modules, each focusing on different aspects of data annotation quality work. Each module contains interactive questions and exercises.</p>
+                    </div>
+                    
+                    <div class="instruction-section">
+                        <h3><i class="fas fa-question-circle"></i> Question Types</h3>
+                        <ul>
+                            <li><strong>Multiple Choice:</strong> Select one correct answer</li>
+                            <li><strong>Multi-select:</strong> Select all correct answers</li>
+                            <li><strong>True/False:</strong> Determine if statement is true or false</li>
+                            <li><strong>Scenario-based:</strong> Analyze real-world scenarios</li>
+                            <li><strong>Interactive Exercises:</strong> Click or drag to complete tasks</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="instruction-section">
+                        <h3><i class="fas fa-star"></i> Scoring System</h3>
+                        <p>Each question is worth 1 point. You need an overall score of <span class="highlight">80% or higher</span> to pass the course and receive a certificate.</p>
+                    </div>
+                    
+                    <div class="instruction-section">
+                        <h3><i class="fas fa-clock"></i> Time & Progress</h3>
+                        <p>Your progress is automatically saved. You can leave and return to continue where you left off. The timer tracks your total time spent on the course.</p>
+                    </div>
+                    
+                    <div class="instruction-section">
+                        <h3><i class="fas fa-lightbulb"></i> Tips for Success</h3>
+                        <ul>
+                            <li>Read questions and scenarios carefully</li>
+                            <li>Review the explanation after each answer</li>
+                            <li>Use the hint button if you're unsure</li>
+                            <li>Take your time - quality is more important than speed</li>
+                            <li>Report any unclear questions using the flag button</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="close-instructions-btn" class="btn btn-primary">Got It!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issue Report Modal -->
+        <div id="issue-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-issue">&times;</button>
+                <h2>Report an Issue</h2>
+                
+                <div class="issue-form">
+                    <div class="form-group">
+                        <label for="issue-type">Issue Type</label>
+                        <select id="issue-type">
+                            <option value="question">Question Content</option>
+                            <option value="technical">Technical Problem</option>
+                            <option value="guideline">Guideline Clarification</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="issue-module">Module</label>
+                        <select id="issue-module">
+                            <option value="1">Module 1: Instruction Interpretation</option>
+                            <option value="2">Module 2: Content Classification</option>
+                            <option value="3">Module 3: Consistent Judgment</option>
+                            <option value="4">Module 4: Best Practices</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="issue-question">Question Number (if applicable)</label>
+                        <input type="text" id="issue-question" placeholder="e.g., Q1.3">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="issue-description">Description</label>
+                        <textarea id="issue-description" rows="4" placeholder="Please describe the issue in detail..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="issue-suggestion">Suggestion (optional)</label>
+                        <textarea id="issue-suggestion" rows="3" placeholder="How could this be improved?"></textarea>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="submit-issue" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                    <button id="cancel-issue" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hint Modal -->
+        <div id="hint-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-hint">&times;</button>
+                <h2><i class="fas fa-lightbulb"></i> Hint</h2>
+                
+                <div class="hint-content" id="hint-content">
+                    <!-- Hint content will be loaded here -->
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="close-hint-btn" class="btn btn-primary">Got It, Thanks!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
