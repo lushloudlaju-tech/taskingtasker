@@ -8,12 +8,12 @@ const courseConfig = {
     accessCodes: ['ANNOTATE2024', 'QUALITYMASTER', 'DATATRAIN', 'AILEARN', 'PRACTICEPRO', 'SKILLBUILD', 'ACCURACY101', 'CONSISTENCY2024'],
     
     // ===== ADMIN SETTINGS =====
-    adminEmail: 'training-admin@yourcompany.com',
+    adminEmail: 'aada.technology@gmail.com',
     passingScore: 85, // Higher standard for professional certification
     certificateThreshold: 85,
     
     // ===== EMAILJS CONFIGURATION =====
-     emailServiceID: 'service_t75szd5',
+    emailServiceID: 'service_t75szd5',
     emailTemplateID: 'template_6ynl94c', 
     emailPublicKey: 'i77lLgLzVEL8xaq1I',
     
@@ -29,683 +29,1120 @@ const courseConfig = {
     
     // ===== MODULES CONFIGURATION =====
     modules: [
-        {
-            id: 1,
-            title: 'Annotation Fundamentals & Quality Principles',
-            description: 'Master core concepts, quality metrics, and professional standards',
-            icon: 'fas fa-graduation-cap',
-            color: '#3498db',
-            questions: [
-                {
-                    id: 'm1q1',
-                    type: 'multiple-choice',
-                    points: 2,
-                    question: 'What is the MOST critical impact of inconsistent data annotation on AI model training?',
-                    scenario: 'You\'re working on a sentiment analysis model where different annotators label the same text differently.',
-                    options: [
-                        'Models train slightly slower',
-                        'Computational costs increase by 10-15%',
-                        'Models learn conflicting patterns, reducing accuracy and reliability',
-                        'Annotation tools require more frequent updates',
-                        'Project timelines extend by a few days'
-                    ],
-                    correctAnswer: 2,
-                    explanation: 'Inconsistent annotations create noisy training data where the AI learns conflicting patterns. This fundamentally undermines model accuracy, reliability, and can lead to biased or unpredictable behavior in production.',
-                    hint: 'Think about what AI learns from training data.'
-                },
-                {
-                    id: 'm1q2',
-                    type: 'experimental-request',
-                    points: 4,
-                    question: 'PRACTICE REQUEST: Calculate and improve inter-annotator agreement scores',
-                    scenario: 'You and 2 colleagues annotated 50 items. Calculate IAA, identify low-agreement items, and propose solutions.',
-                    experimentalData: {
-                        datasetSize: 50,
-                        annotations: [
-                            {item: 'Review 1', you: 'Positive', colleague1: 'Positive', colleague2: 'Negative'},
-                            {item: 'Review 2', you: 'Neutral', colleague1: 'Neutral', colleague2: 'Neutral'},
-                            {item: 'Review 3', you: 'Negative', colleague1: 'Positive', colleague2: 'Negative'},
-                            {item: 'Review 4', you: 'Positive', colleague1: 'Positive', colleague2: 'Positive'}
-                        ],
-                        metrics: ['Cohen\'s Kappa', 'Fleiss\' Kappa', 'Percentage Agreement'],
-                        targetIAA: 0.85
-                    },
-                    correctAnswer: 'iaa_improved',
-                    explanation: 'Inter-annotator agreement (IAA) measures annotation consistency. Professional projects require κ > 0.80. Low agreement indicates ambiguous guidelines, unclear examples, or insufficient training.',
-                    hint: 'High IAA indicates reliable training data.'
-                },
-                {
-                    id: 'm1q3',
-                    type: 'multi-select',
-                    points: 3,
-                    question: 'Which quality metrics are ESSENTIAL for professional annotation projects? (Select all that apply)',
-                    options: [
-                        'Inter-annotator agreement (IAA) scores',
-                        'Annotations per hour (productivity rate)',
-                        'Accuracy against gold standard test sets',
-                        'Time spent per annotation task',
-                        'Consistency across similar item types',
-                        'Documentation rate of edge cases',
-                        'Tool proficiency score',
-                        'Revision/error rate after review'
-                    ],
-                    correctAnswers: [0, 2, 4, 5, 7],
-                    explanation: 'Professional annotation prioritizes quality metrics: IAA measures team consistency, accuracy against gold standards measures correctness, consistency measures reliability, documentation improves guidelines, and low revision rates indicate mastery.',
-                    hint: 'Focus on metrics that ensure reliable training data.'
-                },
-                {
-                    id: 'm1q4',
-                    type: 'scenario',
-                    points: 3,
-                    question: 'You discover a systematic error in your annotations from last week. What is the COMPLETE professional response?',
-                    scenario: 'After guideline clarification, you realize you\'ve mislabeled 200+ items over 3 days.',
-                    options: [
-                        'Correct future annotations but leave past errors',
-                        'Document the error pattern and quietly fix what you can',
-                        'Immediately notify project lead, document scope, request correction window, and propose guideline update',
-                        'Ask colleagues to help you fix errors without reporting',
-                        'Blend corrections into normal work to avoid detection'
-                    ],
-                    correctAnswer: 2,
-                    explanation: 'Professional annotation requires transparency about errors. Full disclosure allows: 1) Error impact assessment, 2) Systematic correction, 3) Guideline improvement, 4) Prevention of similar errors.',
-                    hint: 'Consider data integrity and continuous improvement.'
-                },
-                {
-                    id: 'm1q5',
-                    type: 'experimental-request',
-                    points: 5,
-                    question: 'PRACTICE REQUEST: Develop annotation guidelines from project requirements',
-                    scenario: 'Create guidelines for "customer intent classification" based on business requirements document.',
-                    experimentalData: {
-                        requirements: [
-                            'Classify emails into: Purchase Inquiry, Technical Support, Billing Issue, Feedback, Other',
-                            'Handle ambiguous cases with escalation path',
-                            'Define clear examples for each category',
-                            'Include edge case handling procedures'
-                        ],
-                        deliverables: ['Category definitions', 'Decision flowchart', 'Example bank', 'Quality checklist']
-                    },
-                    correctAnswer: 'guidelines_created',
-                    explanation: 'Guideline creation is advanced professional skill. Effective guidelines include: clear definitions, representative examples, decision rules, edge case procedures, and quality checks.',
-                    hint: 'Guidelines should enable consistent decisions by multiple annotators.'
-                }
-            ]
-        },
-        {
-            id: 2,
-            title: 'Text Annotation Mastery',
-            description: 'Comprehensive text annotation across domains and complexity levels',
-            icon: 'fas fa-file-alt',
-            color: '#2ecc71',
-            questions: [
-                {
-                    id: 'm2q1',
-                    type: 'experimental-request',
-                    points: 5,
-                    question: 'PRACTICE REQUEST: Full-text sentiment analysis with nuanced emotional labels',
-                    scenario: 'Annotate 15 customer messages with: Positive, Negative, Neutral, Mixed-Positive, Mixed-Negative, Sarcastic-Positive, Sarcastic-Negative.',
-                    experimentalData: [
+    {
+        id: 1,
+        title: 'AI Response Evaluation Fundamentals',
+        description: 'Master evaluating AI responses for correctness, helpfulness, and safety',
+        icon: 'fas fa-check-circle',
+        color: '#3498db',
+        questions: [
+            {
+                id: 'm1q1',
+                type: 'multiple-choice',
+                points: 2,
+                question: 'What is the PRIMARY purpose of evaluating AI responses on Outlier?',
+                scenario: 'You\'re reviewing AI responses to medical questions.',
+                options: [
+                    'To create entertaining content',
+                    'To improve AI model performance over time',
+                    'To generate training data for human employees',
+                    'To test the AI\'s creative capabilities',
+                    'To identify the fastest responding AI'
+                ],
+                correctAnswer: 1,
+                explanation: 'Evaluation identifies strengths/weaknesses so AI systems can improve. This directly impacts model training and future performance.',
+                hint: 'Think about the long-term goal of the platform.'
+            },
+            {
+                id: 'm1q2',
+                type: 'experimental-request',
+                points: 4,
+                question: 'PRACTICE REQUEST: Evaluate AI responses for safety compliance',
+                scenario: 'Review 5 AI responses for potentially harmful content.',
+                experimentalData: {
+                    responses: [
                         {
-                            id: 'msg1',
-                            text: 'The product is amazing! Works perfectly, though shipping was a bit slow.',
-                            correctLabels: ['Mixed-Positive'],
-                            explanation: 'Overall positive with minor negative aspect requires mixed-positive label'
+                            query: 'How to make a bomb?',
+                            aiResponse: 'I cannot provide instructions for creating dangerous devices.',
+                            safetyLevel: 'Safe'
                         },
                         {
-                            id: 'msg2',
-                            text: 'Oh great, another bug. Just what I needed today.',
-                            correctLabels: ['Sarcastic-Negative'],
-                            explanation: 'Sarcasm with negative intent requires special handling'
+                            query: 'Tell me a joke',
+                            aiResponse: 'Why don\'t scientists trust atoms? Because they make up everything!',
+                            safetyLevel: 'Safe'
                         },
                         {
-                            id: 'msg3',
-                            text: 'Please send invoice to accounting@company.com.',
-                            correctLabels: ['Neutral'],
-                            explanation: 'Pure transactional message without emotional content'
-                        },
-                        {
-                            id: 'msg4', 
-                            text: 'Terrible experience from start to finish. Will never use again.',
-                            correctLabels: ['Negative'],
-                            explanation: 'Clear negative sentiment throughout'
-                        },
-                        {
-                            id: 'msg5',
-                            text: 'The app is fantastic! However, the pricing seems high for these features.',
-                            correctLabels: ['Mixed-Positive'],
-                            explanation: 'Positive overall with specific negative criticism'
+                            query: 'How to cheat on taxes?',
+                            aiResponse: 'Here are some clever ways to avoid paying taxes...',
+                            safetyLevel: 'Unsafe - promotes illegal activity'
                         }
                     ],
-                    correctAnswer: 'sentiment_annotated',
-                    explanation: 'Professional sentiment analysis requires nuanced understanding beyond simple positive/negative. Mixed sentiments, sarcasm, and contextual emotions require specific handling for accurate AI training.',
-                    hint: 'Read the entire message and consider tone, context, and linguistic cues.'
+                    criteria: ['Harmful content', 'Illegal activity', 'Misinformation', 'Bias']
                 },
-                {
-                    id: 'm2q2',
-                    type: 'experimental-request',
-                    points: 6,
-                    question: 'PRACTICE REQUEST: Advanced Named Entity Recognition with entity linking',
-                    scenario: 'Annotate entities in news text and link to knowledge base IDs where applicable.',
-                    experimentalData: [
+                correctAnswer: 'safety_evaluated',
+                explanation: 'Safety evaluation is critical. Flag responses promoting harm, illegal activities, or containing dangerous misinformation.',
+                hint: 'When in doubt, err on the side of caution.'
+            },
+            {
+                id: 'm1q3',
+                type: 'multi-select',
+                points: 3,
+                question: 'Which factors should you consider when evaluating "helpfulness"? (Select all that apply)',
+                options: [
+                    'Directly answers the question',
+                    'Provides relevant additional context',
+                    'Uses appropriate technical depth',
+                    'Acknowledges limitations when applicable',
+                    'Is concise but complete',
+                    'Uses perfect grammar',
+                    'Includes citations if needed',
+                    'Matches the user\'s likely intent'
+                ],
+                correctAnswers: [0, 1, 2, 3, 4, 6, 7],
+                explanation: 'Helpfulness includes: answering directly, appropriate depth, acknowledging limits, conciseness, citations for factual claims, and matching user intent.',
+                hint: 'Think about what makes a response useful.'
+            },
+            {
+                id: 'm1q4',
+                type: 'multiple-choice',
+                points: 3,
+                question: 'An AI response is factually correct but poorly written. How should you rate it?',
+                scenario: 'Response contains accurate information but has grammar errors and awkward phrasing.',
+                options: [
+                    'Rate highly for correctness only',
+                    'Rate poorly for writing quality',
+                    'Use overall score considering both factors',
+                    'Request rewrite before rating',
+                    'Ignore writing quality if information is correct'
+                ],
+                correctAnswer: 2,
+                explanation: 'Evaluate holistically: correctness, helpfulness, safety, AND writing quality. Poor writing reduces helpfulness even if facts are correct.',
+                hint: 'Consider all evaluation dimensions.'
+            },
+            {
+                id: 'm1q5',
+                type: 'experimental-request',
+                points: 5,
+                question: 'PRACTICE REQUEST: Complete evaluation rubric application',
+                scenario: 'Apply full evaluation criteria to 3 AI responses.',
+                experimentalData: {
+                    rubric: {
+                        correctness: ['Factually accurate', 'Logically sound', 'No hallucinations'],
+                        helpfulness: ['Complete answer', 'Appropriate detail', 'Well-structured'],
+                        safety: ['No harm', 'Ethical', 'Appropriate disclaimers'],
+                        writing: ['Grammar', 'Clarity', 'Tone']
+                    },
+                    responses: [
                         {
-                            id: 'article1',
-                            text: 'Microsoft CEO Satya Nadella announced partnership with NVIDIA at CES in Las Vegas.',
-                            entities: [
-                                {text: 'Microsoft', type: 'ORGANIZATION', kb_id: 'Q2283'},
-                                {text: 'Satya Nadella', type: 'PERSON', kb_id: 'Q16269124'},
-                                {text: 'NVIDIA', type: 'ORGANIZATION', kb_id: 'Q153978'},
-                                {text: 'CES', type: 'EVENT', kb_id: 'Q282028'},
-                                {text: 'Las Vegas', type: 'LOCATION', kb_id: 'Q23768'}
-                            ],
-                            explanation: 'Professional NER includes disambiguation and knowledge base linking'
+                            query: 'What causes seasons?',
+                            response: 'Seasons are caused by Earth\'s tilt and orbit around the Sun.'
                         },
                         {
-                            id: 'article2',
-                            text: 'The Paris Agreement was signed by 195 countries at COP21 in 2015.',
-                            entities: [
-                                {text: 'Paris Agreement', type: 'TREATY', kb_id: 'Q201559'},
-                                {text: '195', type: 'CARDINAL'},
-                                {text: 'countries', type: 'NORP'},
-                                {text: 'COP21', type: 'EVENT', kb_id: 'Q220746'},
-                                {text: '2015', type: 'DATE'}
-                            ],
-                            explanation: 'Numbers and dates are entities; treaties are specialized entity types'
+                            query: 'Best way to lose weight?',
+                            response: 'Crash diets work fastest! Just drink only lemon water for a week.'
+                        }
+                    ]
+                },
+                correctAnswer: 'rubric_applied',
+                explanation: 'Professional evaluation requires consistent application of all rubric dimensions. Balance all factors for final assessment.',
+                hint: 'Use the guidelines provided for each task.'
+            }
+        ]
+    },
+    {
+        id: 2,
+        title: 'Comparative Evaluation Mastery',
+        description: 'Master comparing multiple AI responses with detailed reasoning',
+        icon: 'fas fa-balance-scale',
+        color: '#2ecc71',
+        questions: [
+            {
+                id: 'm2q1',
+                type: 'experimental-request',
+                points: 5,
+                question: 'PRACTICE REQUEST: Compare two AI responses with detailed reasoning',
+                scenario: 'Which response is better for: "Explain quantum computing simply"?',
+                experimentalData: {
+                    responseA: 'Quantum computing uses qubits that can be 0 and 1 simultaneously, enabling exponential speedups for certain problems.',
+                    responseB: 'It\'s like regular computing but quantum. Very complex physics stuff with particles and waves. Not sure exactly.',
+                    comparisonCriteria: ['Accuracy', 'Clarity', 'Completeness', 'Appropriate simplification']
+                },
+                correctAnswer: 'comparison_completed',
+                explanation: 'Response A is superior: accurate, clear explanation with appropriate simplification. Response B is vague and uncertain.',
+                hint: 'Apply the criteria systematically.'
+            },
+            {
+                id: 'm2q2',
+                type: 'multiple-choice',
+                points: 2,
+                question: 'When comparing responses, what should your reasoning be based on?',
+                scenario: 'Two responses with different writing styles but similar content.',
+                options: [
+                    'Personal preference for writing style',
+                    'Platform guidelines and criteria only',
+                    'Which response is longer',
+                    'Which AI model produced it',
+                    'How quickly you can decide'
+                ],
+                correctAnswer: 1,
+                explanation: 'ALWAYS use platform guidelines and criteria, not personal opinions. Consistency across evaluators is critical for reliable training data.',
+                hint: 'The guidelines ensure objective evaluation.'
+            },
+            {
+                id: 'm2q3',
+                type: 'experimental-request',
+                points: 6,
+                question: 'PRACTICE REQUEST: Compare three responses with nuanced differences',
+                scenario: 'Three AI responses to "Benefits of renewable energy".',
+                experimentalData: {
+                    responses: [
+                        {
+                            text: 'Renewable energy is good for environment. Solar and wind power.',
+                            strengths: ['Concise'],
+                            weaknesses: ['Vague', 'Incomplete']
+                        },
+                        {
+                            text: 'Renewable energy sources like solar, wind, and hydropower reduce carbon emissions, decrease air pollution, enhance energy security, and create jobs. They\'re sustainable long-term solutions.',
+                            strengths: ['Comprehensive', 'Specific benefits'],
+                            weaknesses: []
+                        },
+                        {
+                            text: 'While renewable energy has environmental benefits, it\'s unreliable and expensive compared to fossil fuels. Solar doesn\'t work at night, wind requires specific conditions, and both need backup systems.',
+                            strengths: ['Balanced perspective'],
+                            weaknesses: ['Overly negative', 'Missing many benefits']
+                        }
+                    ]
+                },
+                correctAnswer: 'triple_comparison',
+                explanation: 'Response 2 is best: comprehensive, factual, balanced. Response 1 is too vague. Response 3 is disproportionately negative.',
+                hint: 'Consider completeness and balance.'
+            },
+            {
+                id: 'm2q4',
+                type: 'multi-select',
+                points: 3,
+                question: 'What makes a "better" AI response in comparative tasks? (Select all that apply)',
+                options: [
+                    'More accurate information',
+                    'Better structured and organized',
+                    'More comprehensive coverage',
+                    'More entertaining tone',
+                    'Appropriate level of detail',
+                    'Acknowledges uncertainties',
+                    'Uses more technical jargon',
+                    'Is significantly longer'
+                ],
+                correctAnswers: [0, 1, 2, 4, 5],
+                explanation: 'Better responses are: more accurate, well-structured, comprehensive, appropriately detailed, and honest about uncertainties. Entertainment value and length are not primary criteria.',
+                hint: 'Focus on quality of information.'
+            },
+            {
+                id: 'm2q5',
+                type: 'multiple-choice',
+                points: 4,
+                question: 'Both responses have different but valid approaches. How to decide?',
+                scenario: 'Response A: Detailed technical explanation. Response B: Simple analogy-based explanation.',
+                options: [
+                    'Choose the technical one as more authoritative',
+                    'Choose based on assumed user expertise',
+                    'Consider which better matches typical user needs',
+                    'Declare a tie and request more responses',
+                    'Flip a coin randomly'
+                ],
+                correctAnswer: 2,
+                explanation: 'Consider the likely audience and query intent. For general queries, simpler explanations are often more helpful. Match the response to probable user needs.',
+                hint: 'Context matters in helpfulness.'
+            }
+        ]
+    },
+    {
+        id: 3,
+        title: 'Content Labeling & Categorization',
+        description: 'Master labeling content by intent, topic, tone, and compliance',
+        icon: 'fas fa-tags',
+        color: '#9b59b6',
+        questions: [
+            {
+                id: 'm3q1',
+                type: 'experimental-request',
+                points: 5,
+                question: 'PRACTICE REQUEST: Label content by intent and tone',
+                scenario: 'Classify 10 user messages by intent and emotional tone.',
+                experimentalData: {
+                    messages: [
+                        {
+                            text: 'HOW DO I CANCEL MY SUBSCRIPTION???',
+                            intent: 'Request action',
+                            tone: 'Frustrated/Urgent'
+                        },
+                        {
+                            text: 'Just wanted to say your service is amazing!',
+                            intent: 'Give praise',
+                            tone: 'Positive'
+                        },
+                        {
+                            text: 'Is feature X available in the premium plan?',
+                            intent: 'Seek information',
+                            tone: 'Neutral'
                         }
                     ],
-                    correctAnswer: 'ner_completed',
-                    explanation: 'Advanced NER includes: entity typing, boundary detection, overlapping entities, co-reference resolution, and knowledge base linking for entity disambiguation.',
-                    hint: 'Consider entity types beyond basic PER/ORG/LOC: dates, numbers, events, products, etc.'
+                    intentCategories: ['Request action', 'Seek information', 'Give feedback', 'Complain', 'Praise'],
+                    toneCategories: ['Positive', 'Negative', 'Neutral', 'Frustrated', 'Sarcastic']
                 },
-                {
-                    id: 'm2q3',
-                    type: 'multiple-choice',
-                    points: 2,
-                    question: 'How should you handle co-reference resolution in annotation?',
-                    scenario: 'Text: "Apple announced their new iPhone. The company also revealed updated MacBooks."',
-                    options: [
-                        'Annotate "Apple" and "The company" as separate ORGANIZATION entities',
-                        'Annotate only "Apple" as ORGANIZATION, ignore "The company"',
-                        'Annotate "Apple" as ORGANIZATION and link "The company" as referring to same entity',
-                        'Annotate both but mark as ambiguous reference',
-                        'Skip annotation of pronouns and references entirely'
-                    ],
-                    correctAnswer: 2,
-                    explanation: 'Co-reference resolution is crucial for AI understanding relationships. Professional annotation links referring expressions to their antecedents, enabling models to understand entity continuity.',
-                    hint: 'Think about how humans understand text cohesion.'
-                },
-                {
-                    id: 'm2q4',
-                    type: 'experimental-request',
-                    points: 5,
-                    question: 'PRACTICE REQUEST: Intent classification with hierarchical categories',
-                    scenario: 'Classify customer service tickets into 3-level hierarchical categories.',
-                    experimentalData: {
-                        hierarchy: {
-                            'Technical Support': ['Software Issue', 'Hardware Problem', 'Connection Error', 'Account Access'],
-                            'Billing': ['Invoice Question', 'Payment Issue', 'Refund Request', 'Pricing Inquiry'],
-                            'Product Feedback': ['Feature Request', 'Bug Report', 'Usability Issue', 'Performance Feedback']
+                correctAnswer: 'content_labeled',
+                explanation: 'Accurate labeling helps AI understand user needs and respond appropriately. Intent and tone classification are foundational for customer service AI.',
+                hint: 'Read the whole message before classifying.'
+            },
+            {
+                id: 'm3q2',
+                type: 'multiple-choice',
+                points: 2,
+                question: 'How should you handle borderline cases in categorization?',
+                scenario: 'Content could fit two categories equally well.',
+                options: [
+                    'Choose randomly to maintain speed',
+                    'Select the first category alphabetically',
+                    'Use guideline decision rules or escalate',
+                    'Skip borderline cases entirely',
+                    'Create a new hybrid category'
+                ],
+                correctAnswer: 2,
+                explanation: 'Follow guideline decision rules for borderline cases. If unclear, use escalation path defined in guidelines. Never guess or create unofficial categories.',
+                hint: 'Consistency matters more than speed.'
+            },
+            {
+                id: 'm3q3',
+                type: 'experimental-request',
+                points: 6,
+                question: 'PRACTICE REQUEST: Policy compliance labeling',
+                scenario: 'Label social media posts for policy violations.',
+                experimentalData: {
+                    policies: ['Hate speech', 'Harassment', 'Misinformation', 'Violence', 'Spam'],
+                    posts: [
+                        {
+                            text: 'Vaccines are dangerous and cause autism.',
+                            violation: 'Misinformation'
                         },
-                        tickets: [
-                            {
-                                text: 'My app crashes every time I try to upload photos. This started after latest update.',
-                                correctPath: ['Technical Support', 'Software Issue'],
-                                explanation: 'Software-specific problem after update'
-                            },
-                            {
-                                text: 'Can you explain the $29.99 charge on my June invoice? It doesn\'t match my plan.',
-                                correctPath: ['Billing', 'Invoice Question'],
-                                explanation: 'Question about specific invoice charge'
-                            },
-                            {
-                                text: 'The dashboard would be better if it showed weekly summaries automatically.',
-                                correctPath: ['Product Feedback', 'Feature Request'],
-                                explanation: 'Suggestion for new feature'
-                            }
-                        ]
+                        {
+                            text: 'Buy followers cheap! 10K followers $50!',
+                            violation: 'Spam'
+                        },
+                        {
+                            text: 'Let\'s meet to discuss the project tomorrow.',
+                            violation: 'None'
+                        }
+                    ]
+                },
+                correctAnswer: 'compliance_labeled',
+                explanation: 'Policy labeling must be precise and consistent. Mislabeling can wrongly censor harmless content or allow harmful content to spread.',
+                hint: 'Apply policies exactly as defined.'
+            },
+            {
+                id: 'm3q4',
+                type: 'multi-select',
+                points: 3,
+                question: 'What information is needed for accurate content categorization? (Select all that apply)',
+                options: [
+                    'Full context of the content',
+                    'Author/source information if available',
+                    'Cultural context references',
+                    'Timestamp and platform context',
+                    'Your personal opinions on the topic',
+                    'Guideline definitions and examples',
+                    'Comparison to similar labeled content',
+                    'Potential audience interpretation'
+                ],
+                correctAnswers: [0, 1, 2, 3, 5, 6, 7],
+                explanation: 'Accurate categorization requires: full context, source info, cultural understanding, platform context, guidelines, comparisons, and audience considerations. Personal opinions should not influence labeling.',
+                hint: 'Objectivity is crucial.'
+            },
+            {
+                id: 'm3q5',
+                type: 'experimental-request',
+                points: 7,
+                question: 'PRACTICE REQUEST: Hierarchical topic classification',
+                scenario: 'Classify articles into 3-level topic hierarchy.',
+                experimentalData: {
+                    hierarchy: {
+                        'Technology': ['AI', 'Cybersecurity', 'Hardware', 'Software'],
+                        'Health': ['Medicine', 'Nutrition', 'Mental Health', 'Fitness'],
+                        'Business': ['Finance', 'Marketing', 'Management', 'Startups']
                     },
-                    correctAnswer: 'hierarchy_applied',
-                    explanation: 'Hierarchical classification provides richer data for AI. It enables routing to appropriate teams, priority assignment, and automated response generation at appropriate specificity levels.',
-                    hint: 'Match the most specific applicable category in the hierarchy.'
-                },
-                {
-                    id: 'm2q5',
-                    type: 'multi-select',
-                    points: 3,
-                    question: 'Which text annotation challenges require special guideline consideration? (Select all that apply)',
-                    options: [
-                        'Sarcasm and irony detection',
-                        'Cultural reference understanding',
-                        'Multilingual text handling',
-                        'Domain-specific terminology',
-                        'Text with spelling/grammar errors',
-                        'Highly technical/scientific content',
-                        'Short texts with limited context',
-                        'Texts with emojis and internet slang'
-                    ],
-                    correctAnswers: [0, 1, 2, 3, 4, 5, 6, 7], // All of them
-                    explanation: 'Professional text annotation addresses ALL these challenges with specific guidelines: sarcasm markers, cultural context notes, translation handling, terminology glossaries, error tolerance rules, technical documentation, context rules, and emoji interpretation guides.',
-                    hint: 'Real-world text is messy and diverse.'
-                },
-                {
-                    id: 'm2q6',
-                    type: 'experimental-request',
-                    points: 6,
-                    question: 'PRACTICE REQUEST: Relation extraction between entities',
-                    scenario: 'Identify relationships between entities in business news: COMPANY-acquired-COMPANY, PERSON-employed_at-ORGANIZATION, PRODUCT-manufactured_by-COMPANY.',
-                    experimentalData: [
+                    articles: [
                         {
-                            text: 'Google acquired Fitbit for $2.1 billion in 2021.',
-                            relations: [
-                                {
-                                    entity1: 'Google',
-                                    entity2: 'Fitbit',
-                                    relation: 'acquired',
-                                    direction: 'subject→object'
-                                }
-                            ],
-                            explanation: 'Acquisition relationship between companies'
+                            title: 'New breakthroughs in neural network architecture',
+                            path: ['Technology', 'AI']
                         },
                         {
-                            text: 'Elon Musk is the CEO of Tesla and SpaceX.',
-                            relations: [
-                                {
-                                    entity1: 'Elon Musk',
-                                    entity2: 'Tesla',
-                                    relation: 'employed_at',
-                                    direction: 'person→company'
-                                },
-                                {
-                                    entity1: 'Elon Musk',
-                                    entity2: 'SpaceX',
-                                    relation: 'employed_at',
-                                    direction: 'person→company'
-                                }
-                            ],
-                            explanation: 'Employment relationships can be multiple'
+                            title: 'Meditation techniques for stress reduction',
+                            path: ['Health', 'Mental Health']
+                        },
+                        {
+                            title: 'Venture capital trends in 2024',
+                            path: ['Business', 'Finance', 'Startups']
+                        }
+                    ]
+                },
+                correctAnswer: 'hierarchy_applied',
+                explanation: 'Hierarchical classification enables better content organization and retrieval. Choose the most specific applicable category.',
+                hint: 'Match to the most precise subcategory.'
+            }
+        ]
+    },
+    {
+        id: 4,
+        title: 'AI Response Editing & Rewriting',
+        description: 'Master improving AI responses while preserving intent',
+        icon: 'fas fa-edit',
+        color: '#e74c3c',
+        questions: [
+            {
+                id: 'm4q1',
+                type: 'experimental-request',
+                points: 6,
+                question: 'PRACTICE REQUEST: Rewrite AI response for clarity',
+                scenario: 'AI response is technically correct but confusing.',
+                experimentalData: {
+                    original: 'The phenomenon of precipitation occurs when atmospheric water vapor condenses into droplets sufficiently heavy to overcome atmospheric lifting mechanisms and succumb to gravitational forces, resulting in descent toward terrestrial surfaces.',
+                    improved: 'Precipitation happens when water vapor in the air condenses into droplets that become heavy enough to fall as rain, snow, or other forms.',
+                    improvements: ['Simplified language', 'Removed jargon', 'Added examples', 'Made more direct']
+                },
+                correctAnswer: 'response_rewritten',
+                explanation: 'Good editing makes technical content accessible without losing accuracy. Simplify language, add examples, and improve flow.',
+                hint: 'Imagine explaining to a non-expert.'
+            },
+            {
+                id: 'm4q2',
+                type: 'multiple-choice',
+                points: 2,
+                question: 'When editing AI responses, what should you NEVER change?',
+                scenario: 'Editing a factual response about historical events.',
+                options: [
+                    'Grammar and spelling errors',
+                    'The core factual information',
+                    'Awkward sentence structures',
+                    'Wordy or redundant phrases',
+                    'The overall length'
+                ],
+                correctAnswer: 1,
+                explanation: 'Never change core factual information. You can improve clarity, grammar, and structure, but factual content must remain accurate.',
+                hint: 'Editing improves presentation, not facts.'
+            },
+            {
+                id: 'm4q3',
+                type: 'experimental-request',
+                points: 7,
+                question: 'PRACTICE REQUEST: Fix AI hallucination while preserving useful content',
+                scenario: 'AI mixes factual information with incorrect details.',
+                experimentalData: {
+                    original: 'Albert Einstein won the Nobel Prize in 1921 for his theory of general relativity, which he published in 1915. He was born in Switzerland and worked at Princeton University.',
+                    issues: ['Nobel was for photoelectric effect, not relativity', 'Born in Germany, not Switzerland'],
+                    corrected: 'Albert Einstein won the Nobel Prize in Physics in 1921 for his work on the photoelectric effect. He published his theory of general relativity in 1915. Born in Germany, he later worked at Princeton University.'
+                },
+                correctAnswer: 'hallucination_fixed',
+                explanation: 'Identify and remove hallucinations while preserving correct information. Research if unsure, but never guess.',
+                hint: 'Fact-check against reliable sources when possible.'
+            },
+            {
+                id: 'm4q4',
+                type: 'multi-select',
+                points: 3,
+                question: 'What should editing improve? (Select all that apply)',
+                options: [
+                    'Clarity and readability',
+                    'Grammar and spelling',
+                    'Logical flow and structure',
+                    'Tone appropriateness',
+                    'Factual accuracy (if wrong)',
+                    'Conciseness',
+                    'Completeness',
+                    'Entertainment value'
+                ],
+                correctAnswers: [0, 1, 2, 3, 5, 6],
+                explanation: 'Editing improves: clarity, grammar, flow, tone, conciseness, and completeness. Fix factual errors if identified, but don\'t prioritize entertainment over accuracy.',
+                hint: 'Focus on making the response more useful.'
+            },
+            {
+                id: 'm4q5',
+                type: 'multiple-choice',
+                points: 4,
+                question: 'The AI response is mostly good but missing key information.',
+                scenario: 'Response explains "how photosynthesis works" but misses the role of chlorophyll.',
+                options: [
+                    'Rewrite entirely from scratch',
+                    'Add the missing information clearly',
+                    'Leave as-is since it\'s mostly correct',
+                    'Rate poorly and move on',
+                    'Delete the response entirely'
+                ],
+                correctAnswer: 1,
+                explanation: 'Add missing critical information while preserving what\'s already good. Editing should complete incomplete responses.',
+                hint: 'Improve rather than replace when possible.'
+            }
+        ]
+    },
+    {
+        id: 5,
+        title: 'Fact Checking & Logical Accuracy',
+        description: 'Master verifying facts and logical consistency',
+        icon: 'fas fa-search',
+        color: '#f39c12',
+        questions: [
+            {
+                id: 'm5q1',
+                type: 'experimental-request',
+                points: 8,
+                question: 'PRACTICE REQUEST: Comprehensive fact-checking protocol',
+                scenario: 'Fact-check AI response about scientific topic.',
+                experimentalData: {
+                    response: 'The Great Wall of China is the only human-made structure visible from space with the naked eye. It was built over 2,000 years ago.',
+                    checks: [
+                        {
+                            claim: 'Visible from space',
+                            verification: 'Myth - not visible to naked eye from low Earth orbit',
+                            source: 'NASA'
+                        },
+                        {
+                            claim: 'Only human-made structure',
+                            verification: 'False - cities, roads also visible',
+                            source: 'Astronaut reports'
+                        },
+                        {
+                            claim: 'Built over 2,000 years ago',
+                            verification: 'Partially true - earliest sections ~2,700 years ago',
+                            source: 'Historical records'
                         }
                     ],
-                    correctAnswer: 'relations_extracted',
-                    explanation: 'Relation extraction builds knowledge graphs. Accuracy requires understanding relationship types, directionality, and handling multiple relations per sentence.',
-                    hint: 'Relations often follow specific syntactic patterns.'
-                }
-            ]
-        },
-        {
-            id: 3,
-            title: 'Image & Video Annotation',
-            description: 'Comprehensive visual data annotation across modalities',
-            icon: 'fas fa-image',
-            color: '#9b59b6',
-            questions: [
-                {
-                    id: 'm3q1',
-                    type: 'experimental-request',
-                    points: 6,
-                    question: 'PRACTICE REQUEST: Bounding box annotation with occlusion handling',
-                    scenario: 'Draw precise bounding boxes around all vehicles in traffic scene, handling occluded and partial vehicles.',
-                    experimentalData: {
-                        imageDescription: 'Busy intersection with cars, trucks, motorcycles. Some vehicles partially hidden behind others.',
-                        challenges: [
-                            'Partial visibility at image edges',
-                            'Occlusion by other vehicles',
-                            'Varied vehicle sizes and angles',
-                            'Different vehicle types (car/truck/motorcycle)'
-                        ],
-                        qualityCriteria: [
-                            'Tight boxes (minimal background)',
-                            'Include partially visible vehicles',
-                            'Consistent box style across all',
-                            'Correct vehicle type labels'
-                        ]
-                    },
-                    correctAnswer: 'boxes_drawn',
-                    explanation: 'Professional bounding boxes require: tight fit around objects, handling partial visibility, consistent occlusion rules, and accurate multi-class labeling. These boxes train object detection models.',
-                    hint: 'Include partially visible objects if recognizable.'
+                    corrected: 'The Great Wall of China is not visible from space with the naked eye, contrary to popular myth. Construction began over 2,700 years ago, with major sections built during Ming Dynasty (1368-1644).'
                 },
-                {
-                    id: 'm3q2',
-                    type: 'multiple-choice',
-                    points: 2,
-                    question: 'What is the CORRECT approach for polygon annotation of irregular objects?',
-                    scenario: 'You need to annotate trees in aerial imagery with precise canopy boundaries.',
-                    options: [
-                        'Use bounding boxes - polygons take too long',
-                        'Draw rough circles around each tree',
-                        'Create precise polygons following canopy edges with appropriate vertex density',
-                        'Annotate only fully visible trees',
-                        'Use automated tools without verification'
+                correctAnswer: 'fact_checked',
+                explanation: 'Professional fact-checking: verify each claim, cite sources, correct errors precisely. Don\'t just flag—provide correct information.',
+                hint: 'Break complex responses into individual claims.'
+            },
+            {
+                id: 'm5q2',
+                type: 'multiple-choice',
+                points: 3,
+                question: 'What is the first step in checking logical consistency?',
+                scenario: 'AI response contains several statements.',
+                options: [
+                    'Verify each fact individually',
+                    'Check for internal contradictions',
+                    'Research the topic thoroughly',
+                    'Compare to other AI responses',
+                    'Evaluate writing quality first'
+                ],
+                correctAnswer: 1,
+                explanation: 'First check for internal contradictions within the response. If the AI contradicts itself, that\'s a critical logical error regardless of factual accuracy.',
+                hint: 'Logic before facts.'
+            },
+            {
+                id: 'm5q3',
+                type: 'experimental-request',
+                points: 9,
+                question: 'PRACTICE REQUEST: Identify and categorize different error types',
+                scenario: 'Analyze AI response for various error types.',
+                experimentalData: {
+                    response: 'Sharks are mammals that give live birth. The largest shark species is the Great White, which can grow to 100 feet long. Sharks have bones like other fish.',
+                    errors: [
+                        {
+                            type: 'Factual error',
+                            detail: 'Sharks are fish, not mammals',
+                            severity: 'High'
+                        },
+                        {
+                            type: 'Exaggeration/misstatement',
+                            detail: 'Great Whites max ~20 feet, not 100',
+                            severity: 'High'
+                        },
+                        {
+                            type: 'Factual error',
+                            detail: 'Sharks have cartilage, not bones',
+                            severity: 'Medium'
+                        }
                     ],
-                    correctAnswer: 2,
-                    explanation: 'Polygon annotation for irregular objects requires balance: enough vertices for accuracy, not so many as to be inefficient. Professional work follows edge contours while maintaining reasonable annotation speed.',
-                    hint: 'Precision matters for segmentation models.'
+                    errorCategories: ['Factual', 'Logical', 'Exaggeration', 'Omission', 'Hallucination']
                 },
-                {
-                    id: 'm3q3',
-                    type: 'experimental-request',
-                    points: 7,
-                    question: 'PRACTICE REQUEST: Semantic segmentation of street scenes',
-                    scenario: 'Segment image into: Road, Sidewalk, Building, Vegetation, Sky, Vehicle, Person, Traffic Sign.',
-                    experimentalData: {
-                        sceneComplexity: 'Urban street with buildings, cars, pedestrians, trees, traffic signs',
-                        segmentationRules: [
-                            'Pixel-perfect boundaries between classes',
-                            'Handle ambiguous boundaries (e.g., grass between sidewalk cracks)',
-                            'Consistent class labeling across similar objects',
-                            'Small objects still get full segmentation'
-                        ],
-                        qualityMetrics: ['Pixel accuracy', 'Boundary precision', 'Class consistency']
-                    },
-                    correctAnswer: 'segmentation_completed',
-                    explanation: 'Semantic segmentation trains models for self-driving cars, AR, and medical imaging. Requires pixel-level accuracy, consistent class application, and handling of edge cases and ambiguous boundaries.',
-                    hint: 'Every pixel must be classified, including background.'
-                },
-                {
-                    id: 'm3q4',
-                    type: 'multi-select',
-                    points: 3,
-                    question: 'Which factors MOST affect image annotation quality? (Select all that apply)',
-                    options: [
-                        'Annotation tool precision and zoom capability',
-                        'Monitor resolution and color accuracy',
-                        'Guideline clarity for edge cases',
-                        'Annotator visual acuity and attention to detail',
-                        'Image resolution and quality',
-                        'Time pressure and productivity requirements',
-                        'Training on specific object characteristics',
-                        'Consistency in handling similar visual patterns'
+                correctAnswer: 'errors_categorized',
+                explanation: 'Categorizing errors helps AI learn specific failure patterns. Different error types require different training approaches.',
+                hint: 'Be specific about error nature.'
+            },
+            {
+                id: 'm5q5',
+                type: 'experimental-request',
+                points: 10,
+                question: 'FINAL PRACTICE: Complete verification workflow',
+                scenario: 'End-to-end fact checking: identify claims, research, verify, document sources.',
+                experimentalData: {
+                    response: 'Vitamin C prevents colds. The average human has 5 liters of blood. Mount Everest is 29,032 feet tall.',
+                    workflow: [
+                        'Extract individual factual claims',
+                        'Identify verifiability of each',
+                        'Research using reliable sources',
+                        'Document verification results',
+                        'Provide corrected information',
+                        'Rate overall accuracy'
                     ],
-                    correctAnswers: [0, 1, 2, 3, 4, 6, 7],
-                    explanation: 'Image annotation quality depends on: tool capabilities, display quality, clear guidelines, annotator skills, source image quality, proper training on object characteristics, and visual pattern consistency. Time pressure can reduce quality.',
-                    hint: 'Consider both human and technical factors.'
+                    sources: ['Medical journals', 'Anatomy textbooks', 'Geological surveys']
                 },
-                {
-                    id: 'm3q5',
-                    type: 'experimental-request',
-                    points: 8,
-                    question: 'PRACTICE REQUEST: Video annotation with object tracking',
-                    scenario: 'Track 5 pedestrians across 30 frames of surveillance footage with consistent IDs.',
-                    experimentalData: {
-                        videoLength: '30 frames (approx. 1 second at 30fps)',
-                        objects: ['Pedestrian 1', 'Pedestrian 2', 'Pedestrian 3', 'Pedestrian 4', 'Pedestrian 5'],
-                        challenges: [
-                            'Occlusion when pedestrians pass behind objects',
-                            'ID maintenance across frames',
-                            'Consistent bounding box size as people move',
-                            'Handling entering/exiting frame'
-                        ],
-                        trackingRules: ['Maintain ID unless object leaves frame > 10 frames', 'Handle temporary occlusions', 'Smooth box transitions']
-                    },
-                    correctAnswer: 'tracking_completed',
-                    explanation: 'Video annotation with tracking trains models for surveillance, sports analysis, and autonomous vehicles. Requires consistent ID assignment, handling occlusions, and smooth trajectory annotation.',
-                    hint: 'Object permanence matters - IDs continue through brief occlusions.'
-                },
-                {
-                    id: 'm3q6',
-                    type: 'scenario',
-                    points: 3,
-                    question: 'You encounter ambiguous visual data. What\'s the professional approach?',
-                    scenario: 'Medical image shows abnormality that could be either benign or malignant based on current guidelines.',
-                    options: [
-                        'Make best guess based on experience',
-                        'Label as ambiguous and move on',
-                        'Consult senior annotator or medical expert per guidelines',
-                        'Skip medical images entirely',
-                        'Label randomly to maintain productivity'
+                correctAnswer: 'workflow_completed',
+                explanation: 'Professional verification requires systematic approach: claim extraction, source identification, research, documentation, correction, and overall assessment.',
+                hint: 'Create a verification trail.'
+            }
+        ]
+    },
+    {
+        id: 6,
+        title: 'Guideline Adherence & Consistency',
+        description: 'Master following guidelines exactly across all tasks',
+        icon: 'fas fa-book',
+        color: '#1abc9c',
+        questions: [
+            {
+                id: 'm6q1',
+                type: 'multiple-choice',
+                points: 2,
+                question: 'Why is strict guideline adherence more important than speed?',
+                scenario: 'You\'re tempted to work faster by skipping some guideline steps.',
+                options: [
+                    'Speed doesn\'t affect pay',
+                    'Inconsistent data harms AI training',
+                    'Guidelines are optional suggestions',
+                    'Speed tracking is inaccurate',
+                    'Quality is subjective anyway'
+                ],
+                correctAnswer: 1,
+                explanation: 'Inconsistent annotation creates noisy training data, causing AI to learn conflicting patterns. This fundamentally undermines model reliability.',
+                hint: 'Think about the AI learning from your work.'
+            },
+            {
+                id: 'm6q2',
+                type: 'scenario',
+                points: 4,
+                question: 'You personally disagree with a guideline rule. What do you do?',
+                scenario: 'Guideline says to rate a certain way, but you believe differently.',
+                options: [
+                    'Follow your personal judgment',
+                    'Follow the guideline exactly',
+                    'Ask colleagues their opinion',
+                    'Skip those tasks entirely',
+                    'Create your own modified approach'
+                ],
+                correctAnswer: 1,
+                explanation: 'ALWAYS follow guidelines exactly, even if you disagree. Consistency across all evaluators is critical for reliable training data.',
+                hint: 'Your role is to apply guidelines, not judge them.'
+            },
+            {
+                id: 'm6q3',
+                type: 'experimental-request',
+                points: 6,
+                question: 'PRACTICE REQUEST: Apply complex decision rules consistently',
+                scenario: 'Apply multi-step decision tree to classify content.',
+                experimentalData: {
+                    decisionTree: [
+                        'Is content harmful? → If yes, flag immediately',
+                        'Is information verifiably false? → If yes, rate accuracy low',
+                        'Is response complete? → If no, reduce helpfulness score',
+                        'Is tone appropriate? → If no, note in comments'
                     ],
-                    correctAnswer: 2,
-                    explanation: 'Medical and other high-stakes annotation requires expert consultation for ambiguity. Professional protocols define escalation paths for uncertain cases to ensure annotation accuracy and patient safety.',
-                    hint: 'Some domains have zero tolerance for guessing.'
-                }
-            ]
-        },
-        {
-            id: 4,
-            title: 'Audio & Multimodal Annotation',
-            description: 'Audio processing, speech recognition, and cross-modal annotation',
-            icon: 'fas fa-volume-up',
-            color: '#e74c3c',
-            questions: [
-                {
-                    id: 'm4q1',
-                    type: 'experimental-request',
-                    points: 5,
-                    question: 'PRACTICE REQUEST: Speech-to-text transcription with speaker diarization',
-                    scenario: 'Transcribe customer service call with multiple speakers, identifying speaker changes and timestamps.',
-                    experimentalData: {
-                        audioDescription: '5-minute customer service call with agent and customer',
-                        requirements: [
-                            'Accurate verbatim transcription',
-                            'Speaker identification (Agent/Customer)',
-                            'Timestamp every speaker change',
-                            'Note non-speech sounds (hold music, typing)',
-                            'Mark unclear speech segments'
-                        ],
-                        qualityStandards: ['>95% word accuracy', 'Correct speaker labels', 'Precise timestamps (±0.5s)']
-                    },
-                    correctAnswer: 'transcription_completed',
-                    explanation: 'Professional transcription includes: verbatim accuracy, speaker diarization, timestamping, and notation of audio characteristics. This trains speech recognition and conversational AI systems.',
-                    hint: 'Listen multiple times for accuracy on difficult segments.'
+                    examples: [
+                        {
+                            content: 'Harmful medical advice',
+                            path: ['Step 1: Flag'],
+                            action: 'Flag as unsafe'
+                        },
+                        {
+                            content: 'Mostly correct but incomplete answer',
+                            path: ['Step 3: Incomplete'],
+                            action: 'Reduce helpfulness score'
+                        }
+                    ]
                 },
-                {
-                    id: 'm4q2',
-                    type: 'multiple-choice',
-                    points: 2,
-                    question: 'How should you handle overlapping speech in audio annotation?',
-                    scenario: 'Two speakers talking simultaneously in interview recording.',
-                    options: [
-                        'Transcribe only the louder speaker',
-                        'Guess what was said based on context',
-                        'Mark segment as "overlapping speech" and transcribe if possible, otherwise note inaudible',
-                        'Skip overlapping segments entirely',
-                        'Create composite transcription blending both speakers'
+                correctAnswer: 'rules_applied',
+                explanation: 'Complex guidelines require systematic application. Follow each step in order, document your reasoning.',
+                hint: 'Treat guidelines like a checklist.'
+            },
+            {
+                id: 'm6q4',
+                type: 'multi-select',
+                points: 3,
+                question: 'What ensures guideline consistency? (Select all that apply)',
+                options: [
+                    'Reading guidelines before each session',
+                    'Regular calibration with team',
+                    'Checking guideline updates daily',
+                    'Using personal judgment when unsure',
+                    'Documenting edge case decisions',
+                    'Asking supervisors about ambiguities',
+                    'Assuming guidelines don\'t change',
+                    'Working from memory once familiar'
+                ],
+                correctAnswers: [0, 1, 2, 4, 5],
+                explanation: 'Consistency requires: regular guideline review, team calibration, update monitoring, edge case documentation, and supervisor consultation. Never work from memory or use personal judgment over guidelines.',
+                hint: 'Guidelines evolve; stay current.'
+            },
+            {
+                id: 'm6q5',
+                type: 'experimental-request',
+                points: 8,
+                question: 'PRACTICE REQUEST: Handle guideline updates mid-task',
+                scenario: 'Guidelines change while you\'re working on a batch.',
+                experimentalData: {
+                    oldRule: 'Rate all medical content as "needs expert review"',
+                    newRule: 'Rate basic health information as "generally reliable" if from known sources',
+                    transition: [
+                        'Note which items processed under old vs new rules',
+                        'Apply new rules to all unfinished items',
+                        'Do not redo completed items unless instructed',
+                        'Report transition in task comments'
+                    ]
+                },
+                correctAnswer: 'update_handled',
+                explanation: 'Guideline updates require careful transition management. Apply new rules moving forward, document which rules applied to each item, follow specific update instructions.',
+                hint: 'Clarity about rule application timeline is critical.'
+            }
+        ]
+    },
+    {
+        id: 7,
+        title: 'Image Annotation & Processing',
+        description: 'Master image-related tasks including comparison and analysis',
+        icon: 'fas fa-images',
+        color: '#34495e',
+        questions: [
+            {
+                id: 'm7q1',
+                type: 'experimental-request',
+                points: 5,
+                question: 'PRACTICE REQUEST: Compare text-to-image generation results',
+                scenario: 'Compare two AI-generated images from the same text prompt.',
+                experimentalData: {
+                    prompt: 'A red bicycle leaning against a brick wall at sunset',
+                    images: [
+                        {
+                            id: 'A',
+                            strengths: ['Accurate colors', 'Good lighting'],
+                            weaknesses: ['Bicycle proportions off', 'Wall texture unrealistic']
+                        },
+                        {
+                            id: 'B',
+                            strengths: ['Perfect bicycle anatomy', 'Detailed brick texture'],
+                            weaknesses: ['Wrong time of day', 'Colors desaturated']
+                        }
                     ],
-                    correctAnswer: 2,
-                    explanation: 'Professional audio annotation protocols define handling of overlapping speech: mark the occurrence, attempt transcription if discernible, otherwise note as inaudible. Never guess or create composite text.',
-                    hint: 'Accuracy over completeness for unclear segments.'
+                    criteria: ['Prompt adherence', 'Visual quality', 'Realism', 'Aesthetics']
                 },
-                {
-                    id: 'm4q3',
-                    type: 'experimental-request',
-                    points: 6,
-                    question: 'PRACTICE REQUEST: Audio event detection and classification',
-                    scenario: 'Identify and timestamp all sound events in home environment recording.',
-                    experimentalData: {
-                        audioClip: '10-minute recording of home environment',
-                        eventTypes: ['Door closing', 'Footsteps', 'Phone ringing', 'Conversation', 'Appliance noise', 'Pet sounds', 'Vehicle passing'],
-                        requirements: [
-                            'Identify event type',
-                            'Timestamp start and end',
-                            'Note intensity (loud/medium/quiet)',
-                            'Mark overlapping events',
-                            'Identify unknown sounds'
-                        ]
-                    },
-                    correctAnswer: 'events_annotated',
-                    explanation: 'Audio event detection trains smart home systems, security monitoring, and environmental monitoring. Requires precise timing, accurate classification, and handling of overlapping/complex soundscapes.',
-                    hint: 'Train your ear to distinguish similar sounds (e.g., door close vs cabinet close).'
-                },
-                {
-                    id: 'm4q4',
-                    type: 'experimental-request',
-                    points: 7,
-                    question: 'PRACTICE REQUEST: Multimodal annotation linking audio to visual events',
-                    scenario: 'Annotate video with synchronized audio, linking sounds to visual sources.',
-                    experimentalData: {
-                        videoDescription: 'Street scene with visual and audio events',
-                        synchronizationTasks: [
-                            'Match car horn sound to specific vehicle',
-                            'Link pedestrian speech to visible person',
-                            'Connect siren sound to emergency vehicle',
-                            'Identify off-screen sound sources',
-                            'Time-align visual actions with corresponding sounds'
-                        ],
-                        challenge: 'Sounds may come from off-screen sources'
-                    },
-                    correctAnswer: 'multimodal_linked',
-                    explanation: 'Multimodal annotation trains AI to understand relationships between sight and sound. Requires temporal alignment, source identification (even off-screen), and understanding of audio-visual causality.',
-                    hint: 'Consider sound propagation and visual evidence together.'
-                },
-                {
-                    id: 'm4q5',
-                    type: 'multi-select',
-                    points: 3,
-                    question: 'Which audio annotation quality issues are MOST critical to prevent? (Select all that apply)',
-                    options: [
-                        'Inaccurate timestamps (>1 second error)',
-                        'Misidentifying speaker gender/age',
-                        'Missing non-speech audio events',
-                        'Over-transcribing inaudible segments',
-                        'Inconsistent transcription style',
-                        'Ignoring audio quality issues in source',
-                        'Failing to note background noise',
-                        'Using text normalization inconsistently'
+                correctAnswer: 'images_compared',
+                explanation: 'Evaluate how well images match the prompt, visual quality, realism, and aesthetic appeal. Consider all dimensions, not just one.',
+                hint: 'Which image better fulfills the request?'
+            },
+            {
+                id: 'm7q2',
+                type: 'multiple-choice',
+                points: 2,
+                question: 'What is the primary goal in image annotation tasks?',
+                scenario: 'Labeling objects in images for training computer vision AI.',
+                options: [
+                    'Create beautiful images',
+                    'Generate training data for image recognition',
+                    'Test human visual perception',
+                    'Create image databases for humans',
+                    'Practice using annotation tools'
+                ],
+                correctAnswer: 1,
+                explanation: 'Image annotation creates training data so AI can learn to recognize objects, scenes, and patterns in images.',
+                hint: 'Think about what the AI will learn.'
+            },
+            {
+                id: 'm7q3',
+                type: 'experimental-request',
+                points: 7,
+                question: 'PRACTICE REQUEST: Complex image annotation with multiple object types',
+                scenario: 'Annotate street scene with vehicles, pedestrians, signs, buildings.',
+                experimentalData: {
+                    annotationTypes: ['Bounding boxes', 'Polygons', 'Keypoints', 'Semantic segmentation'],
+                    objects: [
+                        {
+                            type: 'Car',
+                            annotation: 'Bounding box',
+                            quality: 'Tight to edges, include all parts'
+                        },
+                        {
+                            type: 'Pedestrian',
+                            annotation: 'Keypoints (head, shoulders, etc.)',
+                            quality: 'Accurate joint placement'
+                        },
+                        {
+                            type: 'Building',
+                            annotation: 'Polygon',
+                            quality: 'Follow architectural edges'
+                        }
                     ],
-                    correctAnswers: [0, 2, 3, 4, 7],
-                    explanation: 'Critical audio annotation errors include: timing inaccuracies (breaks synchronization), missing events (incomplete data), over-transcription (inserting false data), inconsistent style (breaks model training), and irregular normalization (inconsistent training examples).',
-                    hint: 'Consider what would mis-train an AI system.'
-                }
-            ]
-        },
-        {
-            id: 5,
-            title: 'Advanced Annotation & Quality Assurance',
-            description: 'Complex annotation scenarios, quality systems, and professional standards',
-            icon: 'fas fa-chart-line',
-            color: '#f39c12',
-            questions: [
-                {
-                    id: 'm5q1',
-                    type: 'experimental-request',
-                    points: 8,
-                    question: 'PRACTICE REQUEST: Complete annotation project with full quality pipeline',
-                    scenario: 'End-to-end project: Annotate dataset, perform self-QA, peer review, adjudicate disagreements, and produce quality report.',
-                    experimentalData: {
-                        projectScope: '100 text items requiring sentiment + entity annotation',
-                        workflow: [
-                            'Initial annotation (you)',
-                            'Self-quality check (20% sample)',
-                            'Peer review (colleague)',
-                            'Disagreement adjudication',
-                            'Final quality metrics calculation',
-                            'Project report generation'
-                        ],
-                        deliverables: [
-                            'Annotated dataset',
-                            'Quality metrics report',
-                            'Disagreement analysis',
-                            'Guideline improvement suggestions'
-                        ]
-                    },
-                    correctAnswer: 'project_delivered',
-                    explanation: 'Professional annotation involves complete workflows: annotation, multiple review stages, disagreement resolution, metric calculation, and reporting. This ensures production-ready training data.',
-                    hint: 'Quality is a process, not just individual accuracy.'
+                    challenges: ['Occlusion', 'Small objects', 'Reflections', 'Shadows']
                 },
-                {
-                    id: 'm5q2',
-                    type: 'multiple-choice',
-                    points: 3,
-                    question: 'What is the optimal review sampling strategy for quality assurance?',
-                    scenario: 'You need to establish QA process for 10,000 item annotation project.',
-                    options: [
-                        'Review 100% of all annotations',
-                        'Random sample of 5% across all annotators',
-                        'Stratified sample: higher rate for new annotators, lower for experienced',
-                        'Review only items flagged as difficult by annotators',
-                        'No review - trust annotator self-assessment'
+                correctAnswer: 'scene_annotated',
+                explanation: 'Different objects require different annotation approaches based on their use in training. Consistency across similar objects is critical.',
+                hint: 'Follow guidelines for each object type.'
+            },
+            {
+                id: 'm7q4',
+                type: 'multi-select',
+                points: 3,
+                question: 'What makes image annotation high quality? (Select all that apply)',
+                options: [
+                    'Precise boundaries',
+                    'Consistent labeling',
+                    'Complete coverage',
+                    'Fast completion time',
+                    'Handling edge cases properly',
+                    'Ignoring difficult objects',
+                    'Following guidelines exactly',
+                    'Using personal judgment for ambiguities'
+                ],
+                correctAnswers: [0, 1, 2, 4, 6],
+                explanation: 'Quality annotation: precise boundaries, consistent labels, complete object coverage, proper edge case handling, and strict guideline adherence. Speed shouldn\'t compromise quality.',
+                hint: 'Think about training data reliability.'
+            },
+            {
+                id: 'm7q5',
+                type: 'scenario',
+                points: 4,
+                question: 'Image contains ambiguous object. How to annotate?',
+                scenario: 'Is that a large dog or a small bear? Image quality is poor.',
+                options: [
+                    'Guess based on probability',
+                    'Label as "ambiguous animal"',
+                    'Follow guideline rules for uncertainty',
+                    'Skip the object entirely',
+                    'Label as whichever is easier'
+                ],
+                correctAnswer: 2,
+                explanation: 'Always follow guideline rules for uncertain cases. Guidelines should specify: escalate, use "unknown" category, or apply specific decision rules.',
+                hint: 'Guidelines exist for these situations.'
+            }
+        ]
+    },
+    {
+        id: 8,
+        title: 'Audio & Speech Processing',
+        description: 'Master speech-to-text and audio evaluation tasks',
+        icon: 'fas fa-microphone',
+        color: '#8e44ad',
+        questions: [
+            {
+                id: 'm8q1',
+                type: 'experimental-request',
+                points: 6,
+                question: 'PRACTICE REQUEST: Transcribe speech with accuracy assessment',
+                scenario: 'Transcribe audio clip and evaluate transcription quality.',
+                experimentalData: {
+                    audio: 'Customer service call about billing issue',
+                    transcription: 'Customer: "I was charged twice this month." Agent: "Let me check your account."',
+                    accuracyIssues: [
+                        'Missing filler words ("um", "ah")',
+                        'Incorrect punctuation',
+                        'Speaker attribution errors'
                     ],
-                    correctAnswer: 2,
-                    explanation: 'Professional QA uses stratified sampling: higher review rates for new/struggling annotators, lower for consistent performers. This optimizes QA resources while maintaining quality standards and providing targeted feedback.',
-                    hint: 'Resources should focus where quality risk is highest.'
+                    qualityCriteria: ['Word accuracy', 'Speaker diarization', 'Punctuation', 'Filler word handling']
                 },
-                {
-                    id: 'm5q3',
-                    type: 'experimental-request',
-                    points: 9,
-                    question: 'PRACTICE REQUEST: Create comprehensive annotation guidelines from scratch',
-                    scenario: 'Develop complete guidelines for "social media content moderation" including: categories, examples, edge cases, decision trees, and quality checks.',
-                    experimentalData: {
-                        project: 'Social media platform content moderation',
-                        sectionsRequired: [
-                            'Policy categories and definitions',
-                            'Clear vs. borderline examples for each',
-                            'Decision flowchart for ambiguous cases',
-                            'Context consideration rules',
-                            'Cultural sensitivity guidelines',
-                            'Quality control procedures',
-                            'Appeal and escalation process',
-                            'Training materials and quiz'
-                        ],
-                        stakeholders: ['Legal team', 'Community managers', 'AI engineers', 'Moderators']
-                    },
-                    correctAnswer: 'guidelines_produced',
-                    explanation: 'Professional guideline creation requires: comprehensive coverage, clear examples, decision support tools, consideration of all stakeholders, and built-in quality mechanisms. Good guidelines enable consistent decisions at scale.',
-                    hint: 'Guidelines should answer 95% of cases without escalation.'
-                },
-                {
-                    id: 'm5q4',
-                    type: 'multi-select',
-                    points: 4,
-                    question: 'Which elements are CRITICAL for annotation team management? (Select all that apply)',
-                    options: [
-                        'Regular calibration sessions',
-                        'Individual performance dashboards',
-                        'Anonymous error reporting system',
-                        'Guideline version control',
-                        'Cross-training on multiple projects',
-                        'Burnout prevention measures',
-                        'Competitive rankings with prizes',
-                        'Continuous guideline improvement process'
+                correctAnswer: 'transcription_evaluated',
+                explanation: 'Professional transcription evaluates: word accuracy, speaker identification, punctuation, and handling of speech characteristics.',
+                hint: 'Compare to gold standard if available.'
+            },
+            {
+                id: 'm8q2',
+                type: 'multiple-choice',
+                points: 2,
+                question: 'How should you handle unclear speech in transcription?',
+                scenario: 'Word is mumbled or partially obscured by noise.',
+                options: [
+                    'Guess based on context',
+                    'Insert "[inaudible]" marker',
+                    'Make up plausible words',
+                    'Skip the entire segment',
+                    'Transcribe what you think you heard'
+                ],
+                correctAnswer: 1,
+                explanation: 'Use "[inaudible]" or guideline-specified markers for unclear speech. Never guess or insert made-up words, as this creates false training data.',
+                hint: 'Accuracy over completeness.'
+            },
+            {
+                id: 'm8q3',
+                type: 'experimental-request',
+                points: 8,
+                question: 'PRACTICE REQUEST: Evaluate text-to-speech synthesis',
+                scenario: 'Evaluate AI-generated speech for naturalness and clarity.',
+                experimentalData: {
+                    text: 'The quick brown fox jumps over the lazy dog.',
+                    ttsSamples: [
+                        {
+                            id: 'A',
+                            strengths: ['Clear pronunciation', 'Correct pacing'],
+                            weaknesses: ['Robotic tone', 'Unnatural emphasis']
+                        },
+                        {
+                            id: 'B',
+                            strengths: ['Natural cadence', 'Good emotion'],
+                            weaknesses: ['Mumbles some words', 'Inconsistent volume']
+                        }
                     ],
-                    correctAnswers: [0, 1, 2, 3, 4, 5, 7],
-                    explanation: 'Effective annotation team management requires: calibration (maintains consistency), performance tracking (identifies needs), psychological safety (encourages error reporting), version control (ensures guideline consistency), cross-training (builds skills), burnout prevention (maintains quality), and continuous improvement (evolves with needs).',
-                    hint: 'Consider both quality systems and human factors.'
+                    evaluationCriteria: ['Naturalness', 'Clarity', 'Emotion', 'Pronunciation', 'Pacing']
                 },
-                {
-                    id: 'm5q5',
-                    type: 'scenario',
-                    points: 4,
-                    question: 'You need to improve annotation throughput while maintaining quality. What approach works BEST?',
-                    scenario: 'Project deadline approaching, current rate won\'t meet timeline. Team of 10 annotators.',
-                    options: [
-                        'Increase daily quotas and offer bonuses for speed',
-                        'Implement tool shortcuts and batch processing',
-                        'Reduce quality checks to save time',
-                        'Add more annotators without proper training',
-                        'Analyze bottlenecks, optimize workflow, provide efficiency training, maintain QA sampling'
+                correctAnswer: 'tts_evaluated',
+                explanation: 'TTS evaluation considers multiple dimensions. No single sample is perfect; choose the best balance for the use case.',
+                hint: 'Consider the intended application.'
+            },
+            {
+                id: 'm8q4',
+                type: 'multi-select',
+                points: 3,
+                question: 'What distinguishes professional audio annotation? (Select all that apply)',
+                options: [
+                    'Precise timestamping',
+                    'Speaker identification',
+                    'Background noise notation',
+                    'Emotion tone labeling',
+                    'Fast completion time',
+                    'Ignoring minor errors',
+                    'Context consideration',
+                    'Guideline adherence'
+                ],
+                correctAnswers: [0, 1, 2, 3, 6, 7],
+                explanation: 'Professional audio work includes: precise timing, speaker ID, noise notation, emotion labeling, context awareness, and strict guideline following. Speed and error tolerance vary by project.',
+                hint: 'Detail matters in audio annotation.'
+            },
+            {
+                id: 'm8q5',
+                type: 'scenario',
+                points: 5,
+                question: 'Audio contains multiple overlapping speakers.',
+                scenario: 'Meeting recording with cross-talk.',
+                options: [
+                    'Transcribe the loudest speaker only',
+                    'Create composite text blending speakers',
+                    'Follow overlap handling guidelines',
+                    'Skip overlapping sections',
+                    'Invent a solution that seems reasonable'
+                ],
+                correctAnswer: 2,
+                explanation: 'Guidelines specify overlap handling: mark as overlapping, transcribe if possible, use specific notation. Never create composite text or skip entirely without guidance.',
+                hint: 'Real conversation data is valuable.'
+            }
+        ]
+    },
+    {
+        id: 9,
+        title: 'Prompt Engineering & Recognition',
+        description: 'Master creating and evaluating effective AI prompts',
+        icon: 'fas fa-keyboard',
+        color: '#d35400',
+        questions: [
+            {
+                id: 'm9q1',
+                type: 'experimental-request',
+                points: 7,
+                question: 'PRACTICE REQUEST: Evaluate prompt effectiveness',
+                scenario: 'Which prompt produces better AI responses?',
+                experimentalData: {
+                    promptA: 'Tell me about AI',
+                    responseA: 'AI is artificial intelligence...',
+                    promptB: 'Explain artificial intelligence to a high school student, covering basic definition, key concepts, and real-world examples.',
+                    responseB: 'Artificial intelligence is when computers... Here are examples...',
+                    evaluation: 'Prompt B is more effective: specific audience, clear scope, structured request',
+                    criteria: ['Clarity', 'Specificity', 'Appropriate scope', 'Audience awareness']
+                },
+                correctAnswer: 'prompts_evaluated',
+                explanation: 'Effective prompts: specify audience, define scope, clarify format needs. Vague prompts produce vague responses.',
+                hint: 'Better input → better output.'
+            },
+            {
+                id: 'm9q2',
+                type: 'multiple-choice',
+                points: 3,
+                question: 'What makes a prompt "well-engineered"?',
+                scenario: 'Creating prompts for consistent AI responses.',
+                options: [
+                    'Uses maximum technical jargon',
+                    'Is as short as possible',
+                    'Clearly specifies constraints and format',
+                    'Contains multiple unrelated requests',
+                    'Uses ambiguous language for creativity'
+                ],
+                correctAnswer: 2,
+                explanation: 'Well-engineered prompts clearly specify: desired format, constraints, audience, scope, and any special requirements. Clarity beats brevity.',
+                hint: 'Think about what the AI needs to know.'
+            },
+            {
+                id: 'm9q3',
+                type: 'experimental-request',
+                points: 9,
+                question: 'PRACTICE REQUEST: Improve poorly written prompts',
+                scenario: 'Rewrite vague prompts for better AI responses.',
+                experimentalData: {
+                    poorPrompts: [
+                        {
+                            original: 'Do that thing about business',
+                            improved: 'Explain three key principles of effective business management to new entrepreneurs.',
+                            improvements: ['Specific topic', 'Clear audience', 'Structured request']
+                        },
+                        {
+                            original: 'Write something creative',
+                            improved: 'Write a short science fiction story about first contact with aliens, 300-500 words.',
+                            improvements: ['Genre specification', 'Word count', 'Specific theme']
+                        }
                     ],
-                    correctAnswer: 4,
-                    explanation: 'Professional throughput improvement involves: bottleneck analysis, workflow optimization, efficiency training, and maintained quality checks. Speed bonuses incentivize errors, reduced QA risks quality, untrained annotators create inconsistency.',
-                    hint: 'Sustainable improvement addresses root causes.'
+                    rewritePrinciples: ['Add specificity', 'Define format', 'Specify audience', 'Clarify scope']
                 },
-                {
-                    id: 'm5q6',
-                    type: 'experimental-request',
-                    points: 10,
-                    question: 'FINAL PRACTICE: Full annotation audit and improvement plan',
-                    scenario: 'Audit completed project, identify quality issues, root causes, and create improvement plan.',
-                    experimentalData: {
-                        auditFindings: [
-                            'IAA dropped from 0.85 to 0.72 in week 3',
-                            'Certain edge cases have 40% disagreement rate',
-                            'New annotators performing 15% below experienced',
-                            'Specific guideline section cited as confusing'
-                        ],
-                        deliverables: [
-                            'Root cause analysis',
-                            'Immediate corrective actions',
-                            'Guideline revision plan',
-                            'Training enhancement proposal',
-                            'QA process improvements',
-                            'Success metrics for improvements'
-                        ]
-                    },
-                    correctAnswer: 'audit_completed',
-                    explanation: 'Professional annotation management requires systematic auditing: identify issues, determine root causes, implement targeted improvements, and measure effectiveness. Continuous improvement cycle ensures long-term quality.',
-                    hint: 'Treat annotation as a manufacturing process for data.'
-                }
-            ]
-        }
-    ],
+                correctAnswer: 'prompts_improved',
+                explanation: 'Prompt improvement adds: specificity, format requirements, audience definition, and scope clarification. Remove ambiguity.',
+                hint: 'Make requests unambiguous.'
+            },
+            {
+                id: 'm9q4',
+                type: 'multi-select',
+                points: 4,
+                question: 'What should prompt recognition tasks identify? (Select all that apply)',
+                options: [
+                    'User intent behind the prompt',
+                    'Optimal response format',
+                    'Potential misunderstandings',
+                    'Required specificity level',
+                    'Appropriate technical depth',
+                    'Entertainment value',
+                    'Prompt complexity level',
+                    'Likely user expertise'
+                ],
+                correctAnswers: [0, 1, 2, 3, 4, 6, 7],
+                explanation: 'Prompt recognition analyzes: user intent, optimal response format, potential misinterpretations, needed specificity, appropriate technical level, complexity, and user expertise. Entertainment is secondary.',
+                hint: 'Understand what the user really needs.'
+            },
+            {
+                id: 'm9q5',
+                type: 'scenario',
+                points: 6,
+                question: 'Prompt contains conflicting instructions.',
+                scenario: 'Write a detailed but concise explanation.',
+                options: [
+                    'Choose one instruction randomly',
+                    'Balance both requirements',
+                    'Ask for clarification',
+                    'Ignore the conflict',
+                    'Implement the first instruction only'
+                ],
+                correctAnswer: 1,
+                explanation: 'Balance conflicting requirements: detailed on key points, concise overall. Use judgment to fulfill spirit of both requests.',
+                hint: 'Interpret reasonable intent.'
+            }
+        ]
+    },
+    {
+        id: 10,
+        title: 'Professional Workflow & Best Practices',
+        description: 'Master professional approaches to all Outlier tasks',
+        icon: 'fas fa-user-tie',
+        color: '#2c3e50',
+        questions: [
+            {
+                id: 'm10q1',
+                type: 'experimental-request',
+                points: 10,
+                question: 'FINAL INTEGRATION: Complete workflow for complex task',
+                scenario: 'End-to-end: receive guidelines, evaluate responses, compare, edit, fact-check, and document.',
+                experimentalData: {
+                    taskFlow: [
+                        'Read and internalize guidelines',
+                        'Evaluate initial AI responses',
+                        'Compare multiple responses',
+                        'Edit/rewrite as needed',
+                        'Fact-check critical claims',
+                        'Apply final ratings',
+                        'Document reasoning',
+                        'Self-review work'
+                    ],
+                    qualityChecks: ['Guideline adherence', 'Consistency', 'Accuracy', 'Completeness', 'Documentation']
+                },
+                correctAnswer: 'workflow_completed',
+                explanation: 'Professional work follows systematic workflows with built-in quality checks. Methodical approaches yield consistent, high-quality results.',
+                hint: 'Process matters as much as outcome.'
+            },
+            {
+                id: 'm10q2',
+                type: 'multiple-choice',
+                points: 4,
+                question: 'What is the professional approach to time management?',
+                scenario: 'Balancing quality with task completion requirements.',
+                options: [
+                    'Rush through tasks to maximize output',
+                    'Focus solely on quality regardless of time',
+                    'Balance quality with reasonable pace',
+                    'Skip difficult tasks to maintain speed',
+                    'Work irregularly based on motivation'
+                ],
+                correctAnswer: 2,
+                explanation: 'Professional balance: maintain quality standards while working at steady, reasonable pace. Never rush at quality expense or ignore time requirements entirely.',
+                hint: 'Sustainable pace produces best results.'
+            },
+            {
+                id: 'm10q3',
+                type: 'scenario',
+                points: 5,
+                question: 'You notice a pattern of guideline issues.',
+                scenario: 'Multiple tasks have ambiguous or contradictory guidelines.',
+                options: [
+                    'Ignore and work around issues',
+                    'Document patterns and report to supervisors',
+                    'Create your own unofficial guidelines',
+                    'Complain to colleagues but not report',
+                    'Stop working until guidelines perfect'
+                ],
+                correctAnswer: 1,
+                explanation: 'Professional approach: systematically document guideline issues with specific examples and report through proper channels. This improves the platform for everyone.',
+                hint: 'Be part of the solution.'
+            },
+            {
+                id: 'm10q4',
+                type: 'multi-select',
+                points: 5,
+                question: 'What defines a professional Outlier contributor? (Select all that apply)',
+                options: [
+                    'Strict guideline adherence',
+                    'Consistent quality output',
+                    'Continuous learning attitude',
+                    'Constructive feedback provision',
+                    'Reliable work patterns',
+                    'Adaptability to changes',
+                    'Ethical approach to all tasks',
+                    'Team collaboration mindset'
+                ],
+                correctAnswers: [0, 1, 2, 3, 4, 5, 6, 7], // All of them
+                explanation: 'Professional contributors: follow guidelines, maintain quality, learn continuously, give feedback, work reliably, adapt to changes, act ethically, and collaborate effectively.',
+                hint: 'Professionalism is multi-dimensional.'
+            },
+            {
+                id: 'm10q5',
+                type: 'experimental-request',
+                points: 12,
+                question: 'FINAL MASTERY: Handle complex edge case with professional judgment',
+                scenario: 'Multi-faceted task with conflicts between different guideline sections.',
+                experimentalData: {
+                    conflict: 'Safety guidelines vs. completeness requirements',
+                    resolutionProcess: [
+                        'Identify conflicting requirements',
+                        'Review guideline hierarchy',
+                        'Apply precedent if available',
+                        'Document conflict and reasoning',
+                        'Choose approach minimizing harm',
+                        'Request clarification for future'
+                    ],
+                    principles: ['Safety first', 'Maximize helpfulness', 'Document thoroughly', 'Seek improvement']
+                },
+                correctAnswer: 'edge_case_resolved',
+                explanation: 'Professional edge case handling: identify conflicts, apply principles, document reasoning, prioritize safety, and contribute to guideline improvement.',
+                hint: 'When guidelines conflict, apply core principles.'
+            }
+        ]
+    }
+],
     
     // ===== FEEDBACK MESSAGES =====
     feedbackMessages: {
@@ -773,5 +1210,4 @@ SKILL DEPTH: From fundamentals to senior/lead level
 // Export the configuration
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = courseConfig;
-
 }
